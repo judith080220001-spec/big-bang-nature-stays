@@ -10,33 +10,120 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedGestionRouteImport } from './routes/_authenticated/gestion'
+import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
+import { Route as AuthenticatedParticipanteRouteImport } from './routes/_authenticated/participante'
+import { Route as AuthenticatedTalleristaRouteImport } from './routes/_authenticated/tallerista'
+import { Route as AuthenticatedInscripcionEdicionIdRouteImport } from './routes/_authenticated/inscripcion.$edicionId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedGestionRoute = AuthenticatedGestionRouteImport.update({
+  id: '/gestion',
+  path: '/gestion',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedParticipanteRoute =
+  AuthenticatedParticipanteRouteImport.update({
+    id: '/participante',
+    path: '/participante',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTalleristaRoute = AuthenticatedTalleristaRouteImport.update({
+  id: '/tallerista',
+  path: '/tallerista',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInscripcionEdicionIdRoute =
+  AuthenticatedInscripcionEdicionIdRouteImport.update({
+    id: '/inscripcion/$edicionId',
+    path: '/inscripcion/$edicionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/gestion': typeof AuthenticatedGestionRoute
+  '/panel': typeof AuthenticatedPanelRoute
+  '/participante': typeof AuthenticatedParticipanteRoute
+  '/tallerista': typeof AuthenticatedTalleristaRoute
+  '/inscripcion/$edicionId': typeof AuthenticatedInscripcionEdicionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/gestion': typeof AuthenticatedGestionRoute
+  '/panel': typeof AuthenticatedPanelRoute
+  '/participante': typeof AuthenticatedParticipanteRoute
+  '/tallerista': typeof AuthenticatedTalleristaRoute
+  '/inscripcion/$edicionId': typeof AuthenticatedInscripcionEdicionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/gestion': typeof AuthenticatedGestionRoute
+  '/_authenticated/panel': typeof AuthenticatedPanelRoute
+  '/_authenticated/participante': typeof AuthenticatedParticipanteRoute
+  '/_authenticated/tallerista': typeof AuthenticatedTalleristaRoute
+  '/_authenticated/inscripcion/$edicionId': typeof AuthenticatedInscripcionEdicionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/gestion'
+    | '/panel'
+    | '/participante'
+    | '/tallerista'
+    | '/inscripcion/$edicionId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/gestion'
+    | '/panel'
+    | '/participante'
+    | '/tallerista'
+    | '/inscripcion/$edicionId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/gestion'
+    | '/_authenticated/panel'
+    | '/_authenticated/participante'
+    | '/_authenticated/tallerista'
+    | '/_authenticated/inscripcion/$edicionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +135,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/gestion': {
+      id: '/_authenticated/gestion'
+      path: '/gestion'
+      fullPath: '/gestion'
+      preLoaderRoute: typeof AuthenticatedGestionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/panel': {
+      id: '/_authenticated/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof AuthenticatedPanelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/participante': {
+      id: '/_authenticated/participante'
+      path: '/participante'
+      fullPath: '/participante'
+      preLoaderRoute: typeof AuthenticatedParticipanteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tallerista': {
+      id: '/_authenticated/tallerista'
+      path: '/tallerista'
+      fullPath: '/tallerista'
+      preLoaderRoute: typeof AuthenticatedTalleristaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inscripcion/$edicionId': {
+      id: '/_authenticated/inscripcion/$edicionId'
+      path: '/inscripcion/$edicionId'
+      fullPath: '/inscripcion/$edicionId'
+      preLoaderRoute: typeof AuthenticatedInscripcionEdicionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedGestionRoute: typeof AuthenticatedGestionRoute
+  AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
+  AuthenticatedParticipanteRoute: typeof AuthenticatedParticipanteRoute
+  AuthenticatedTalleristaRoute: typeof AuthenticatedTalleristaRoute
+  AuthenticatedInscripcionEdicionIdRoute: typeof AuthenticatedInscripcionEdicionIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedGestionRoute: AuthenticatedGestionRoute,
+  AuthenticatedPanelRoute: AuthenticatedPanelRoute,
+  AuthenticatedParticipanteRoute: AuthenticatedParticipanteRoute,
+  AuthenticatedTalleristaRoute: AuthenticatedTalleristaRoute,
+  AuthenticatedInscripcionEdicionIdRoute:
+    AuthenticatedInscripcionEdicionIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

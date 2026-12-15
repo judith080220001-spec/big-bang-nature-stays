@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Data lives in the owner's own Supabase project, reached from the browser with `@supabase/supabase-js` via `src/lib/supabase.ts` (publishable key with a literal fallback). Do not enable Lovable Cloud or add migrations: the schema, RLS and RPCs are managed by the owner.
+- Every transactional write (inscripción, pago, anulación, constancia, vencimientos) goes through the database RPCs with `llamarRpc` in `src/lib/datos.ts`; never reimplement those rules in the client.
+- Signed-in pages live under `src/routes/_authenticated/` (client-only gate that also loads the role from `perfiles`); each page checks its role in `beforeLoad` and sends other roles to `/panel`.
+- Pure domain rules (role routing, refund estimate, formatting) stay in `src/lib/dominio.ts` with tests in `src/test/dominio.test.ts`.
+- UI copy is Spanish; shared app components are in `src/components/bb/`.
