@@ -1,26 +1,16 @@
-# Big Bang Nature Stays
+# Big Bang Nature Stays — Plataforma de Gestión de Talleres de Arte y Retiros en Domos
 
-Implement exactly the screenshot and nothing else
+Aplicación web para la gestión integral de talleres de arte y retiros en domos geodésicos. Permite administrar ediciones, cupos con y sin alojamiento, lista de espera automática, pagos inmutables con recibos correlativos, control de asistencia, entrega de obra y emisión/verificación pública de constancias.
 
-This project was built with [Lovable](https://lovable.dev).
+- **Aplicación en producción:** https://big-bang-nature-stays.lovable.app
+- **Stack tecnológico:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui y Supabase (PostgreSQL, Auth, Row Level Security y funciones RPC transaccionales).
 
-**Live app**: https://big-bang-nature-stays.lovable.app
+---
 
-## Build with Lovable
+## 1. Cómo arrancar el proyecto en local
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/12e9288a-ee37-4d1d-bb80-97233b6d9e69).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+1. **Clonar el repositorio e instalar dependencias:**
+   ```bash
+   git clone [https://github.com/judith08022001-spec/big-bang-nature-stays.git](https://github.com/judith08022001-spec/big-bang-nature-stays.git)
+   cd big-bang-nature-stays
+   npm install
